@@ -324,6 +324,10 @@ class TopologyTest(unittest.TestCase):
         env = topology.node_environment(cand, nodes["nodes"][1])
         self.assertEqual(env["VLLM_HOST_IP"], "192.168.100.2")
 
+    def test_node_ssh_user_is_site_metadata_not_fabric_metadata(self):
+        node = {**self.four["nodes"][0], "ssh_user": "deepcall"}
+        self.assertNotIn("ssh_user", topology.fabric_node(node))
+
 
     def test_two_node_switched_and_direct_topologies_are_valid(self):
         switched = spark.read_cluster("config/cluster.json", "tp3-switched")
