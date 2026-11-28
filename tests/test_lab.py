@@ -1320,6 +1320,12 @@ class TransferRouteTest(unittest.TestCase):
         self.assertEqual(target(nodes, {"name": "dgx3", "transfer_host": "dgx3-cx7"}), "swank@dgx3-cx7")
         self.assertEqual(target(nodes, {"name": "dgx2"}), "swank@dgx2")
 
+    def test_node_can_override_the_cluster_ssh_user(self) -> None:
+        nodes = {"ssh_user": "deepcall"}
+        node = {"name": "dgx3", "ssh_user": "deepcall3", "transfer_host": "dgx3-cx7"}
+        self.assertEqual(lab.spark.ssh_target(nodes, node), "deepcall3@dgx3")
+        self.assertEqual(lab.spark.transfer_target(nodes, node), "deepcall3@dgx3-cx7")
+
 
 class StepFailureTest(unittest.TestCase):
     def test_required_suite_stops_before_another_suite_or_boot(self) -> None:
